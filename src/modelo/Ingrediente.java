@@ -23,7 +23,7 @@ public class Ingrediente {
         }
     }
     public void estado(){
-        System.out.println("Ingredientes: "+ nombre+ "|lavado: "+lavado+"|cocinado: "+cocinado);
+        System.out.println("Ingredientes: "+ nombre+ "|lavado: "+lavado +"|cocinado: "+cocinado);
     }
 
 

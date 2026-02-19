@@ -1,14 +1,12 @@
 package App;
 
-import modelo.Arturo;
-import modelo.Ingrediente;
-import modelo.IngredienteNolavable;
-import modelo.Receta;
+import modelo.*;
 
 public class Main {
     public static void main (String[] args){
         //personaje principal Arturo
         Arturo arturo = new Arturo("Arturo",100,5);
+        Cliente cliente = new Cliente ("Cliente 1",80, false);
         arturo.caminar();
         arturo.cocinar();
         arturo.servir();
@@ -17,7 +15,6 @@ public class Main {
         Ingrediente tomate = new Ingrediente("tomate");
         Ingrediente Lechuga = new Ingrediente ("lechuga");
         Ingrediente cebolla = new Ingrediente("cebolla");
-
         IngredienteNolavable pan = new IngredienteNolavable("pan");
         IngredienteNolavable carne = new IngredienteNolavable("carne");
         IngredienteNolavable salsa = new IngredienteNolavable("salsa");
@@ -36,7 +33,11 @@ public class Main {
         cebolla.lavar();
         carne.cocinar();
         hamburguesa.mostrarReceta();
+        cliente.esperarComida();
+        cliente.Pedidorecibido();
+
 
 
     }
+
 }
