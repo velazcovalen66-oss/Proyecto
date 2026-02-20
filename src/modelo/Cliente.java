@@ -4,78 +4,46 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class Cliente {
-Timer cronometro;
+    Timer cronometro;
     int pntsSatisfaccion;
     String nombre;
     int paciencia;
     boolean seHaIdo;
-int estrellas = 0;
+    int estrellas = 0;
+    
     public Cliente(String nombre, int paciencia, boolean seHaIdo) {
-
-        this.pntsSatisfaccion = pntsSatisfaccion;
+        //No hacen falta los puntos de satisfaccion, podemos hacer las condiciones directamente con la paciencia
         this.nombre = nombre;
-this. paciencia = paciencia;
+        this.paciencia = paciencia;
         this.seHaIdo = false;
     }
-    int PntsSatisfaccion = paciencia;
-    public String Pedidorecibido() {
-
-
-        if (seHaIdo == true) {
-            return "¡Oh no! Arturo llegó tarde, el cliente ya no está.";
+    
+    public String pedidoRecibido() {
+        if (seHaIdo) {
+            return "¡Oh no! Arturo llegó tarde, " + nombre + " ya no está.";
         }
-
 
         if (this.cronometro != null) {
             this.cronometro.cancel();
-        }
-        if (PntsSatisfaccion>= 80) {
-            estrellas = 5;
-
-        }
-        else{
-            if  (PntsSatisfaccion >= 60){
-                estrellas = 4;
-
-            }
-
-            else{
-
-                if(PntsSatisfaccion >=40)   {
-                    estrellas = 3;
-                } else{
-
-                    if(PntsSatisfaccion >=30)   {
-                        estrellas = 2;
-                    }else{
-
-                        if(PntsSatisfaccion >=20)   {
-                            estrellas = 1;
-                        } else{
-
-                            if(PntsSatisfaccion>=10)   {
-                                estrellas = 0;
-                            }
-
-                        }
-
-                    }
-
-                }
-
-            }
-
+            this.cronometro = null;
         }
 
-        return nombre + "Te da " + estrellas + "puntos de estrellas";
+        //Usamos directamente paciencia para hacer nuestras condiciones 
+        if (paciencia >= 80) estrellas = 5;
+        else if (paciencia >= 60) estrellas = 4;
+        else if (paciencia >= 40) estrellas = 3;
+        else if (paciencia >= 30) estrellas = 2;
+        else if (paciencia >= 20) estrellas = 1;
+        else estrellas = 0;
+
+        return nombre + "Te da " + estrellas + " estrellas";
     }
+    
     public void esperarComida() {
-      this. paciencia = 100;
-
- Timer cronometro = new Timer();
+        // Aqui es donde estaba el error, antes volvias a declarar crono9metro como una varaible debido a que le asignabas el tipo "Timer"
+        this.cronometro = new Timer();
 
         TimerTask menosPaciencia = new TimerTask() {
-
             @Override
             public void run() {
 
@@ -85,26 +53,22 @@ this. paciencia = paciencia;
                 if (paciencia <= 0) {
                     enojarse();
                     cronometro.cancel(); // detenemos el reloj
-
-       }       paciencia -= 10; }
-
-            };
+                    cancel() // Para cancelar la ejecucion de menos paciencia 
+                }
+                paciencia -= 10; 
+            }
+        };
 
         cronometro.schedule(menosPaciencia, 0, 1000);
-
-
     }
 
-
-
-    public void enojarse () {
-        seHaIdo = true;
+    public void enojarse() {
+        seHaIdo = true;seHaIdo = true;
+        
+        if (this.cronometro != null) {
+            this.cronometro.cancel();
+        }
+        
         System.out.println(nombre + " se hartó de esperar a Arturo y se fue sin pagar.");
-
-
     }
-
-
-
 }
-
